@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearX Product Upload</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GearX Product Upload</h1>
+      <p>Upload 5-10 images, generate an AI listing, and publish to the catalog.</p>
+    </header>
+
+    <section class="upload-section card">
+      <h2>1. Upload Images</h2>
+      <form id="uploadForm">
+        <div class="form-row">
+          <label>
+            Category
+            <input type="text" name="category" placeholder="e.g. Camera Lenses" />
+          </label>
+          <label>
+            Brand
+            <input type="text" name="brand" placeholder="e.g. Canon" />
+          </label>
+        </div>
+
+        <div class="file-input-wrapper">
+          <input type="file" id="images" name="images" multiple accept="image/jpeg,image/png,image/webp" required />
+          <label for="images" class="file-label">Choose 5-10 product images</label>
+          <span id="fileCount">No images selected</span>
+        </div>
+
+        <div id="previewGrid" class="preview-grid"></div>
+
+        <button type="submit" id="uploadBtn">Run Upload Pipeline</button>
+      </form>
+
+      <div id="uploadStatus" class="status"></div>
+    </section>
+
+    <section id="reviewSection" class="review-section card hidden">
+      <h2>2. Review Generated Listing</h2>
+      <p class="hint">Edit the title/description if needed, then click <strong>Approve & Publish</strong> to save the product to the catalog and upload the image to S3.</p>
+      <div id="duplicateBanner" class="duplicate-banner hidden"></div>
+
+      <label>
+        Title
+        <input type="text" id="title" class="full-width" />
+      </label>
+      <label>
+        Description
+        <textarea id="description" rows="5" class="full-width"></textarea>
+      </label>
+      <label>
+        Detected Category
+        <input type="text" id="detectedCategory" class="full-width" readonly />
+      </label>
+
+      <div class="form-row">
+        <label>
+          Regeneration instruction
+          <input type="text" id="regenInstruction" placeholder="e.g. make the title shorter" />
+        </label>
+        <button type="button" id="regenerateBtn">Regenerate</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="approveBtn" class="primary">Approve & Publish</button>
+      </div>
+
+      <div id="reviewStatus" class="status"></div>
+    </section>
+
+    <section class="catalog-section card">
+      <h2>Product Catalog</h2>
+      <button type="button" id="refreshCatalogBtn" class="secondary">Refresh</button>
+      <div id="catalogTableWrapper" class="table-wrapper">
+        <table id="catalogTable">
+          <thead>
+            <tr>
+              <th>Thumbnail</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Published</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="catalogStatus" class="status"></div>
+    </section>
+  </div>
+
+  <!-- Validation failure modal -->
+  <div id="validationModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Upload rejected</h3>
+        <button type="button" class="modal-close" id="closeValidationModal">&times;</button>
+      </div>
+      <p id="validationModalMessage" class="modal-message"></p>
+      <div id="validationModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "gearx-product-upload-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI-powered product upload pipeline: validation -> quality -> moderation -> AI listing generation -> duplicate detection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-rekognition": "^3.600.0",
+    "@aws-sdk/client-s3": "^3.1121.0",
+    "@aws-sdk/s3-request-presigner": "^3.1121.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "file-type": "^19.0.0",
+    "mongodb": "^6.8.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.56.0",
+    "sharp": "^0.33.4",
+    "uuid": "^9.0.1"
+  }
+}
